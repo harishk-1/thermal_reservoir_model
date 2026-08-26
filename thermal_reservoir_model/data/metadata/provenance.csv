@@ -1,0 +1,7 @@
+dataset_name,data_origin,source_document,source_type,field,measurement_type,digital_transformation,provenance_notes
+baghewala_reported_values.csv,baghewala,OIL-RF-EOI-014-2024 / Tender CJI5739P18 / Tech & Innovation 2025,measured,Baghewala,measured / reported,None (Transcribed),Primary measured anchors from Oil India Limited official field reports.
+thermal_properties.csv,analog,TP01 / TP03 (Athabasca oil sands),measured,Athabasca,measured,Unit converted to SI (J/g·K -> J/kg·K),Athabasca oil-sand sample measurement priors.
+viscosity_temperature.csv,analog,VT01 / VT03 (Cold Lake bitumen),measured / correlation,Cold Lake,measured / correlation,Unit converted (cP -> Pa·s, K -> °C),Cold Lake bitumen PVT dataset points.
+css_operating_conditions.csv,analog,CSS01 / CSS03 / CSS04,reported / simulated,Cold Lake / Sudan / Jinzhou,reported / simulated,None,Operating condition envelopes for analog CSS projects.
+level2_physics_verification_results.csv,derived,Level 2 Physics Verification Suite,derived,Baghewala / Model,simulated / verified,Generated via run_experiments.py,Controlled parameter sweeps verifying engine governing equations.
+sample_css_cycle_demo.csv,synthetic,Synthetic Demo Generator,synthetic,Baghewala,synthetic,Generated for testing,Demonstration dataset for Colab notebook testing. NOT field observations.

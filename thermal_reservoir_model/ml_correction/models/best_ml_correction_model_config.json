@@ -1,0 +1,5 @@
+{
+  "model_type": "physics_only",
+  "target": "temperature_residual_K",
+  "description": "Zero residual \u2014 T_corrected = T_physics"
+}

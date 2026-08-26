@@ -1,0 +1,54 @@
+parameter_name,category,current_value,preferred_value,unit,source_tier,confidence,transferability,calibration_status,reason_evidence_basis
+reservoir_temperature_initial_K,C,320.15,314.15,K,Tier 1 Baghewala,HIGH,DIRECT,Constrained,Baghewala measured BHT 40–42 degC (mean 41 degC / 314.15 K).
+reservoir_pressure_initial_Pa,C,4.14e6,1.1032e7,Pa,Tier 1 Baghewala,HIGH,DIRECT,Constrained,Baghewala measured 1600 psi at 1100 m depth (11.032 MPa).
+reservoir_depth_m,G,457.2,1100.0,m,Tier 1 Baghewala,HIGH,DIRECT,Unwired,Baghewala depth interval 1050–1300 m. Documented as unwired.
+net_pay_m,C,9.144,14.0,m,Tier 1 Baghewala,HIGH,DIRECT,Constrained,Baghewala net pay thickness midpoint (5–23 m).
+porosity,C,0.28,0.22,-,Tier 1 Baghewala,HIGH,DIRECT,Constrained,Baghewala core analysis porosity mean (20–25%).
+permeability_m2,C,7.895e-13,4.935e-13,m2,Tier 1 Baghewala,HIGH,DIRECT,Constrained,Core horizontal permeability ceiling < 1000 md. Representative matrix permeability 500 md.
+water_saturation,C,0.30,0.30,-,Tier 1 Baghewala,HIGH,DIRECT,Constrained,Baghewala initial water saturation log/core report.
+oil_saturation,C,0.70,0.70,-,Tier 1 Baghewala,HIGH,DIRECT,Constrained,Baghewala initial oil saturation log/core report.
+rock_density_kgm3,C,2600.0,2600.0,kg/m3,Tier 3 Analog,MEDIUM,HIGH,Constrained,Athabasca quartz sandstone matrix density prior.
+rock_heat_capacity_J_kgK,C,920.0,920.0,J/kgK,Tier 3 Analog,MEDIUM,HIGH,Constrained,Literature sandstone specific heat capacity prior.
+rock_thermal_conductivity_W_mK,C,2.0,1.5,W/mK,Tier 3 Analog,MEDIUM,MODERATE,Constrained,Athabasca oil-sand core sample mean range 0.74–1.57 W/mK. Adjusted to 1.5 W/mK.
+formation_volume_factor,G,1.03,1.03,-,Tier 3 Analog,MEDIUM,HIGH,Unwired,Heavy oil Bo ~1.03. Unwired in reduced-order model.
+oil_API,D,18.0,18.0,degAPI,Tier 1 Baghewala,HIGH,DIRECT,Derived Anchor,Baghewala wellhead crude range 14–18 degAPI / 17–19 degAPI BGW-1.
+oil_density_kgm3,D,946.49,946.49,kg/m3,Tier 2 Derived,HIGH,DIRECT,Derived,Derived via SG = 141.5 / (18 + 131.5) = 0.9465. Must NOT be desynchronized from API.
+oil_specific_heat_J_kgK,C,1880.0,1880.0,J/kgK,Tier 3 Analog,MEDIUM,HIGH,Constrained,AOSTRA bitumen specific heat capacity prior.
+water_density_kgm3,C,971.0,971.0,kg/m3,Tier 4 Standard,HIGH,HIGH,Constrained,Water density at saturation conditions.
+water_specific_heat_J_kgK,C,4200.0,4200.0,J/kgK,Tier 4 Standard,HIGH,DIRECT,Constrained,Liquid water specific heat capacity.
+latent_heat_vaporization_J_kg,C,1.9e6,1.9e6,J/kg,Tier 4 Standard,HIGH,HIGH,Constrained,Saturated steam latent heat at injection pressure.
+oil_viscosity_reference_Pa_s,D,2.0,13.0,Pa.s,Tier 1 Baghewala,HIGH,DIRECT,Derived Anchor,Baghewala measured 13,000 cP (13.0 Pa.s) at 50 degC.
+viscosity_ref_temperature_K,D,320.15,323.15,K,Tier 1 Baghewala,HIGH,DIRECT,Derived Anchor,Paired measurement temperature anchor 50.0 degC (323.15 K).
+viscosity_C_parameter,A,4200.0,4850.0,K,Tier 2/3 Fit,HIGH,DIRECT,Calibrated,Arrhenius exponent fitted to 4850 K to match Baghewala 13,000 cP @ 50degC and cold crude PVT.
+drainage_radius_m,C,200.0,200.0,m,Tier 1/2 Field,MEDIUM,DIRECT,Constrained,Well spacing layout (~12 km2 across 12 wells).
+wellbore_radius_m,C,0.1,0.1,m,Tier 1 Completion,HIGH,DIRECT,Constrained,Standard 7 in wellbore completion radius.
+effective_heated_radius_initial_m,C,3.0,3.0,m,Tier 3 Prior,MEDIUM,HIGH,Constrained,Initial near-wellbore heated zone radius.
+reservoir_area_m2,G,125663.7,125663.7,m2,Tier 2 Derived,MEDIUM,DIRECT,Unwired,Derived single-well area (pi * 200^2 m2). Unwired in single-well thermal code.
+eta_thermal,A,0.55,0.60,-,Tier 3/4 Fit,MEDIUM,MODERATE,Calibrated,Thermal efficiency calibrated to 0.60 accounting for Vacuum Insulated Tubing (VIT).
+heat_loss_coefficient_W_m2K,A,2.5,2.0,W/m2K,Tier 3/4 Fit,MEDIUM,MODERATE,Calibrated,Conduction loss coefficient calibrated to 2.0 W/m2K.
+relative_permeability_oil,A,0.35,0.40,-,Tier 3/4 Fit,MEDIUM,MODERATE,Calibrated,Sandstone matrix heavy-oil kro endpoint calibrated to 0.40.
+heated_radius_growth_factor,A,1.2,1.10,-,Tier 3/4 Fit,MEDIUM,MODERATE,Calibrated,Diffusive radius spreading factor calibrated to 1.10.
+target_average_delta_T_fraction,A,0.35,0.35,-,Tier 3/4 Fit,HIGH,MODERATE,Calibrated,Retained 0.35 as primary energy-balance footprint growth control.
+dynamic_radius_mode,E,True,True,bool,Engine Design,HIGH,DIRECT,Structural,Structural boolean flag for dynamic radius sizing.
+timestep_s,F,3600.0,3600.0,s,Numerical Design,HIGH,DIRECT,Numerical,Numerical integration time step (1 hour).
+reference_temperature_K,E,288.15,288.15,K,Surface Datum,HIGH,DIRECT,Structural,Standard 15 degC surface reference temperature datum.
+produced_fluid_enthalpy_fraction,B,0.0,0.0,-,Phase 1 Audit,LOW,LOW,Indirect,Defaulted to 0.0 for physics verification; adjustable for enthalpy removal.
+pressure_decline_coefficient,A,1e-9,1.2e-9,1/(Pa.s),Tier 3/4 Fit,LOW,LOW,Calibrated,Calibrated to 1.2e-9 1/(Pa.s) for drawdown pressure response.
+pressure_relaxation_rate,A,1e-6,8e-7,1/s,Tier 3/4 Fit,LOW,LOW,Calibrated,Calibrated to 8e-7 1/s for soak pressure dissipation.
+pressure_injection_boost_fraction,A,0.15,0.12,-,Tier 3/4 Fit,MEDIUM,MODERATE,Calibrated,Calibrated to 0.12 near-wellbore injection pressure elevation.
+pressure_floor_fraction,C,0.3,0.3,-,Engine Wiring,MEDIUM,HIGH,Constrained,Clean-wired model parameter replacing hardcoded literal 0.3.
+steam_volume_m3,Operational,477.0,1400.0,m3,Tier 1 Baghewala,HIGH,DIRECT,Operational Input,14-day injection at boiler capacity (~200 m3/day CWE).
+steam_injection_rate_m3_s,G,1.1e-3,1.157e-3,m3/s,Derived,HIGH,DIRECT,Unwired,Derived operational rate (1400 / 14 days). Unwired in energy balance.
+injection_duration_s,Operational,432000.0,1209600.0,s,Tier 1 Baghewala,HIGH,DIRECT,Operational Input,Replaces 5-day assumption with Baghewala measured 14-day operational spec.
+steam_quality,Operational,0.7,0.75,-,Tier 1 Baghewala,HIGH,HIGH,Operational Input,Baghewala Vacuum Insulated Tubing (VIT) spec (0.75 vapor fraction).
+steam_temperature_K,Operational,493.15,543.15,K,Tier 1 Baghewala,HIGH,DIRECT,Operational Input,Replaces 220degC assumption with Baghewala 270degC (543.15 K) operational spec.
+injection_pressure_Pa,G,8.27e6,8.27e6,Pa,Operational,MEDIUM,HIGH,Unwired,Operational input. Unwired in reduced-order energy equation.
+soak_duration_s,Operational,259200.0,604800.0,s,Tier 1 Baghewala,HIGH,DIRECT,Operational Input,Replaces 3-day assumption with Baghewala 7-day (~50% of injection) soak spec.
+production_duration_s,Operational,2592000.0,2592000.0,s,Tier 1 Baghewala,HIGH,DIRECT,Operational Input,Standard 30-day production cycle duration.
+cycle_number,Bookkeeping,1.0,1.0,-,Bookkeeping,HIGH,DIRECT,Bookkeeping,Integer cycle counter.
+time_since_previous_cycle_s,G,0.0,0.0,s,Operational,LOW,MODERATE,Unwired,Operational input. Unwired in instantaneous state handoff.
+PPI_blend_weight,E,0.5,0.5,-,Structural,HIGH,DIRECT,Structural,Structural TBI blend weight (0.5 + 0.5 * TBI).
+PPI_pressure_kink_threshold,E,1.0,1.0,-,Structural,HIGH,DIRECT,Structural,Structural drawdown kink threshold.
+PPI_pressure_cap,E,5.0,5.0,-,Structural,HIGH,DIRECT,Structural,Structural bounding cap in PPI equation.
+viscosity_floor,F,1e-6,1e-6,Pa.s,Numerical,HIGH,DIRECT,Numerical,Solver numerical safety guard.
+TBI_denominator_floor,F,1e-6,1e-6,K,Numerical,HIGH,DIRECT,Numerical,Solver division-by-zero numerical guard.

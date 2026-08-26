@@ -1,0 +1,381 @@
+{
+  "run_label": "minimal_300",
+  "n_scenarios_requested": 300,
+  "n_scenarios_generated": 300,
+  "n_scenarios_rejected": 0,
+  "master_seed": 2026,
+  "generation_timestamp": "2026-08-26T12:14:09Z",
+  "sampling_method": "LatinHypercube (scipy.stats.qmc)",
+  "trajectory_sampling": "phase landmark downsampling (13 observations/scenario)",
+  "lhs_n_dimensions": 11,
+  "lhs_bounds": [
+    {
+      "name": "steam_volume_m3",
+      "min_val": 500.0,
+      "max_val": 3000.0,
+      "unit": "m3_CWE",
+      "source": "calibration_engine.py ParameterEvidence preferred_range (500,3000)",
+      "notes": "TOTAL CWE volume per cycle."
+    },
+    {
+      "name": "steam_quality",
+      "min_val": 0.6,
+      "max_val": 0.85,
+      "unit": "fraction",
+      "source": "ParameterEvidence preferred_range (0.60,0.85); Baghewala VIT spec 0.75",
+      "notes": "Vapour mass fraction at injection point."
+    },
+    {
+      "name": "injection_pressure_Pa",
+      "min_val": 5000000.0,
+      "max_val": 14000000.0,
+      "unit": "Pa",
+      "source": "ParameterEvidence preferred_range (5e6,1.4e7); Cold Lake up to 14 MPa",
+      "notes": "steam_temperature_K is DERIVED from this via IAPWS-IF97."
+    },
+    {
+      "name": "injection_duration_s",
+      "min_val": 864000.0,
+      "max_val": 1814400.0,
+      "unit": "s",
+      "source": "ParameterEvidence preferred_range (604800,1814400) = 7-21 days",
+      "notes": "10-21 days."
+    },
+    {
+      "name": "soak_duration_s",
+      "min_val": 432000.0,
+      "max_val": 907200.0,
+      "unit": "s",
+      "source": "ParameterEvidence preferred_range (432000,907200) = 5-10.5 days",
+      "notes": "5-10.5 days."
+    },
+    {
+      "name": "reservoir_temperature_initial_K",
+      "min_val": 313.15,
+      "max_val": 325.15,
+      "unit": "K",
+      "source": "Baghewala Tier 1 BHT 40-42 degC (313.15-315.15 K); extended +/-5 K",
+      "notes": "39-52 degC."
+    },
+    {
+      "name": "reservoir_pressure_initial_Pa",
+      "min_val": 9500000.0,
+      "max_val": 13000000.0,
+      "unit": "Pa",
+      "source": "Baghewala Tier 1 1600 psi = 11.032 MPa; +/-15%",
+      "notes": "Baghewala anchor 11.032 MPa."
+    },
+    {
+      "name": "rock_thermal_conductivity_W_mK",
+      "min_val": 1.0,
+      "max_val": 2.5,
+      "unit": "W/m/K",
+      "source": "ParameterEvidence preferred_range (1.0,2.5); Athabasca analog",
+      "notes": "Oil-saturated sandstone."
+    },
+    {
+      "name": "porosity",
+      "min_val": 0.18,
+      "max_val": 0.25,
+      "unit": "fraction",
+      "source": "Baghewala core 20-25% / log 18-20%",
+      "notes": "Baghewala Jodhpur Sandstone."
+    },
+    {
+      "name": "net_pay_m",
+      "min_val": 5.0,
+      "max_val": 23.0,
+      "unit": "m",
+      "source": "Baghewala Tier 1 full range 5-23 m",
+      "notes": "Net pay thickness of Jodhpur Sandstone."
+    },
+    {
+      "name": "heat_loss_coefficient_W_m2K",
+      "min_val": 1.0,
+      "max_val": 4.0,
+      "unit": "W/m2/K",
+      "source": "ParameterEvidence preferred_range (1.0,4.0); calibrated value 2.0",
+      "notes": "U_physics. Perturbation heat_loss_factor applied separately."
+    }
+  ],
+  "fixed_params": {
+    "eta_thermal": {
+      "value": 0.6,
+      "source": "calibrated",
+      "sampling_status": "fixed"
+    },
+    "target_average_delta_T_fraction": {
+      "value": 0.35,
+      "source": "calibrated",
+      "sampling_status": "fixed"
+    },
+    "heated_radius_growth_factor": {
+      "value": 1.1,
+      "source": "calibrated",
+      "sampling_status": "fixed"
+    },
+    "relative_permeability_oil": {
+      "value": 0.4,
+      "source": "calibrated",
+      "sampling_status": "fixed"
+    },
+    "water_saturation": {
+      "value": 0.3,
+      "source": "Baghewala_Tier1",
+      "sampling_status": "fixed"
+    },
+    "oil_saturation": {
+      "value": 0.7,
+      "source": "Baghewala_Tier1",
+      "sampling_status": "fixed"
+    },
+    "oil_API": {
+      "value": 18.0,
+      "source": "Baghewala_BGW1",
+      "sampling_status": "fixed"
+    },
+    "oil_viscosity_reference_Pa_s": {
+      "value": 13.0,
+      "source": "Baghewala_13000cP_50C",
+      "sampling_status": "fixed"
+    },
+    "viscosity_ref_temperature_K": {
+      "value": 323.15,
+      "source": "Baghewala_50C",
+      "sampling_status": "fixed"
+    },
+    "viscosity_C_parameter": {
+      "value": 4850.0,
+      "source": "calibrated_Baghewala",
+      "sampling_status": "fixed"
+    },
+    "production_duration_s": {
+      "value": 2592000,
+      "source": "Baghewala_spec_30days",
+      "sampling_status": "fixed"
+    },
+    "drainage_radius_m": {
+      "value": 200.0,
+      "source": "field_geometry",
+      "sampling_status": "fixed"
+    },
+    "wellbore_radius_m": {
+      "value": 0.1,
+      "source": "completion_spec_7in",
+      "sampling_status": "fixed"
+    },
+    "effective_heated_radius_initial_m": {
+      "value": 3.0,
+      "source": "prior",
+      "sampling_status": "fixed"
+    },
+    "rock_density_kgm3": {
+      "value": 2600.0,
+      "source": "sandstone_literature",
+      "sampling_status": "fixed"
+    },
+    "rock_heat_capacity_J_kgK": {
+      "value": 920.0,
+      "source": "sandstone_literature",
+      "sampling_status": "fixed"
+    },
+    "permeability_m2": {
+      "value": 4.9346e-13,
+      "source": "Baghewala_500md",
+      "sampling_status": "fixed"
+    },
+    "water_density_kgm3": {
+      "value": 971.0,
+      "source": "steam_table",
+      "sampling_status": "fixed"
+    },
+    "water_specific_heat_J_kgK": {
+      "value": 4200.0,
+      "source": "standard",
+      "sampling_status": "fixed"
+    },
+    "latent_heat_vaporization_J_kg": {
+      "value": 1900000.0,
+      "source": "steam_table",
+      "sampling_status": "fixed"
+    },
+    "oil_specific_heat_J_kgK": {
+      "value": 1880.0,
+      "source": "AOSTRA_analog",
+      "sampling_status": "fixed"
+    }
+  },
+  "perturbation_params": {
+    "heat_loss_factor": {
+      "distribution": "lognormal",
+      "mu": 0.0,
+      "sigma": 0.18,
+      "clip_min": 0.5,
+      "clip_max": 2.0,
+      "scope": "scenario_level",
+      "latent_generator_only": true,
+      "source": "Exp_B_U_sweep; Cold Lake SAGD analog",
+      "physical_interpretation": "Overburden/underburden boundary condition variation",
+      "provisional": true
+    },
+    "heterogeneity_factor": {
+      "distribution": "normal",
+      "mu": 1.0,
+      "sigma": 0.08,
+      "clip_min": 0.75,
+      "clip_max": 1.25,
+      "scope": "scenario_level",
+      "latent_generator_only": true,
+      "source": "CSS04 steam overlay model",
+      "physical_interpretation": "Effective heated volume variation",
+      "provisional": true
+    },
+    "cycle_bias_temperature_K": {
+      "distribution": "normal",
+      "mu": 0.0,
+      "sigma_per_cycle_weight": 1.5,
+      "cycle_weight_fn": "min(cycle_number / 3.0, 1.0)",
+      "clip_abs": 8.0,
+      "scope": "scenario_level",
+      "latent_generator_only": true,
+      "source": "Provisional near-wellbore alteration model",
+      "physical_interpretation": "Systematic residual bias growing with cycle count",
+      "provisional": true
+    },
+    "measurement_noise_K": {
+      "distribution": "normal",
+      "mu": 0.0,
+      "sigma": 0.8,
+      "clip_abs": 3.0,
+      "scope": "per_timestep",
+      "latent_generator_only": true,
+      "source": "Standard downhole gauge accuracy +/-0.5-2 degC",
+      "physical_interpretation": "Instrument measurement uncertainty",
+      "provisional": true
+    }
+  },
+  "steam_saturation": {
+    "method": "IAPWS-IF97 Region 4 bisection inverse of Eq.30",
+    "stage_a_modified": false,
+    "steam_temperature_source": "IAPWS-IF97 saturation",
+    "steam_temperature_derived": true,
+    "steam_temperature_not_sampled": true,
+    "iapws97_validation": {
+      "validation_points": [
+        {
+          "injection_pressure_Pa": 5000000.0,
+          "injection_pressure_MPa": 5.0,
+          "steam_temperature_K": 537.0928733011485,
+          "steam_temperature_C": 263.94287330114855,
+          "reference_T_sat_C": 263.968,
+          "absolute_error_C": 0.02512669885146579,
+          "pass": true
+        },
+        {
+          "injection_pressure_Pa": 10000000.0,
+          "injection_pressure_MPa": 10.0,
+          "steam_temperature_K": 584.1494896887539,
+          "steam_temperature_C": 310.9994896887539,
+          "reference_T_sat_C": 310.999,
+          "absolute_error_C": 0.0004896887538734518,
+          "pass": true
+        },
+        {
+          "injection_pressure_Pa": 14000000.0,
+          "injection_pressure_MPa": 14.0,
+          "steam_temperature_K": 609.8193685590031,
+          "steam_temperature_C": 336.66936855900315,
+          "reference_T_sat_C": 336.669,
+          "absolute_error_C": 0.00036855900316368206,
+          "pass": true
+        }
+      ],
+      "monotonicity_passed": true,
+      "min_dT_per_MPa_step": 5.8125158905984335,
+      "max_dT_per_MPa_step": 11.643536660909604,
+      "implementation": "IAPWS-IF97 Region 4 bisection inverse of Eq.30",
+      "steam_temperature_source": "IAPWS-IF97 saturation",
+      "steam_temperature_derived": true,
+      "steam_temperature_not_sampled": true
+    }
+  },
+  "dataset_splits": {
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "split_level": "scenario (all observations of a scenario in same split)",
+    "n_train_scenarios": 210,
+    "n_val_scenarios": 45,
+    "n_test_scenarios": 45
+  },
+  "validation_architecture": {
+    "layer_a": "engine-domain violations -> reject scenario (evaluated on full trajectory)",
+    "layer_b": "observation bounds -> clip and flag perturbation_clipped",
+    "end_prod_constraint": "engine-domain validation constraint: physics_end_of_production_temperature_K >= initial_reservoir_temperature_K - 0.5 K. Action: reject scenario and log. Stage A is NOT modified."
+  },
+  "data_origin": "synthetic",
+  "synthetic_method": "Stage_A + analog_informed_perturbation + landmark_downsampling",
+  "source_analog": "Cold_Lake_CSS (CSS01,VT01,VT03); Sudanese_CSS (CSS03); Athabasca_thermal_props (TP01,TP03); Baghewala_static_anchors (Tier1)",
+  "ml_field_taxonomy": {
+    "A_ml_feature_candidates": [
+      "cycle_number",
+      "time_s",
+      "elapsed_time_s",
+      "phase",
+      "steam_volume_m3",
+      "steam_quality",
+      "injection_pressure_Pa",
+      "steam_temperature_K",
+      "injection_duration_s",
+      "soak_duration_s",
+      "initial_reservoir_temperature_K",
+      "reservoir_pressure_initial_Pa",
+      "rock_thermal_conductivity_W_mK",
+      "porosity",
+      "net_pay_m",
+      "U_physics",
+      "eta_thermal",
+      "physics_temperature_K",
+      "physics_thermal_energy_J",
+      "physics_heat_loss_cumulative_J",
+      "physics_heated_radius_m",
+      "physics_viscosity_Pa_s",
+      "physics_thermal_benefit_index",
+      "physics_production_potential_index",
+      "physics_peak_temperature_K",
+      "physics_end_of_injection_temperature_K",
+      "physics_end_of_soak_temperature_K",
+      "physics_end_of_production_temperature_K"
+    ],
+    "B_latent_generator_only": [
+      "heat_loss_factor",
+      "U_effective",
+      "heterogeneity_factor",
+      "cycle_bias_temperature_K",
+      "measurement_noise_K",
+      "latent_generator_only (flag)"
+    ],
+    "C_ml_target": [
+      "temperature_residual_K",
+      "relative_temperature_residual"
+    ],
+    "D_excluded_leakage_metadata": [
+      "synthetic_observed_temperature_K",
+      "scenario_id",
+      "trajectory_id",
+      "data_origin",
+      "synthetic_method",
+      "source_analog",
+      "steam_temperature_source",
+      "steam_temperature_derived",
+      "steam_temperature_not_sampled",
+      "eta_thermal_source",
+      "eta_thermal_sampling_status",
+      "dataset_split",
+      "physics_validation_passed",
+      "rejection_reason",
+      "perturbation_clipped",
+      "(all B fields)"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+well_id,cycle_number,phase,time_s,elapsed_time_s,steam_volume_m3,steam_quality,steam_temperature_C,injection_pressure_psi,reservoir_temperature_C,oil_viscosity_cP,reservoir_pressure_psi,oil_production_rate_m3d,water_production_rate_m3d
+BGW-BENCH-01,1,injection,0,0,0.0,0.75,270.0,1200.0,41.0,28500.0,1600.0,0.0,0.0
+BGW-BENCH-01,1,injection,1209600,1209600,1400.0,0.75,270.0,1200.0,107.5,78.0,1792.0,0.0,0.0
+BGW-BENCH-01,1,soak,604800,1814400,1400.0,0.75,270.0,0.0,98.5,125.0,1600.0,0.0,0.0
+BGW-BENCH-01,1,production,2592000,4406400,1400.0,0.75,270.0,0.0,61.2,1850.0,480.0,15.0,43.5
